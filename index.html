@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI CareerForge</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0b1120;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    .background-glow{
+      position:fixed;
+      width:500px;
+      height:500px;
+      border-radius:50%;
+      filter:blur(120px);
+      opacity:0.3;
+      z-index:-1;
+    }
+
+    .glow1{
+      background:#2563eb;
+      top:-100px;
+      left:-100px;
+    }
+
+    .glow2{
+      background:#9333ea;
+      bottom:-100px;
+      right:-100px;
+    }
+
+    .navbar{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      position:sticky;
+      top:0;
+      background:rgba(11,17,32,0.7);
+      z-index:100;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      background:linear-gradient(to right,#60a5fa,#a855f7);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:60px 8%;
+    }
+
+    .hero-content{
+      width:100%;
+      max-width:1300px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .left h1{
+      font-size:60px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .gradient-text{
+      background:linear-gradient(to right,#60a5fa,#c084fc);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .left p{
+      color:#94a3b8;
+      font-size:18px;
+      line-height:1.8;
+      margin-bottom:30px;
+    }
+
+    .stats{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .stat-card{
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:18px 24px;
+      border-radius:18px;
+      min-width:140px;
+      backdrop-filter:blur(12px);
+    }
+
+    .stat-card h2{
+      color:#60a5fa;
+      margin-bottom:5px;
+    }
+
+    .right{
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:28px;
+      padding:35px;
+      backdrop-filter:blur(16px);
+      box-shadow:0 0 30px rgba(0,0,0,0.25);
+    }
+
+    .form-title{
+      font-size:28px;
+      margin-bottom:25px;
+    }
+
+    .input-group{
+      margin-bottom:18px;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:10px;
+      color:#cbd5e1;
+      font-size:15px;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:15px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.08);
+      background:rgba(255,255,255,0.05);
+      color:white;
+      outline:none;
+    }
+
+    .analyze-btn{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:14px;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      background:linear-gradient(to right,#2563eb,#9333ea);
+      color:white;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    .analyze-btn:hover{
+      transform:translateY(-2px);
+      opacity:0.95;
+    }
+
+    .result-card{
+      margin-top:25px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:20px;
+      padding:25px;
+      display:none;
+      animation:fadeIn 0.4s ease;
+    }
+
+    .score{
+      font-size:48px;
+      font-weight:700;
+      margin-bottom:10px;
+      color:#60a5fa;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(96,165,250,0.15);
+      color:#60a5fa;
+      font-size:14px;
+      margin-bottom:20px;
+    }
+
+    .skills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:15px;
+      margin-bottom:20px;
+    }
+
+    .skill-pill{
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(168,85,247,0.15);
+      color:#d8b4fe;
+      font-size:14px;
+    }
+
+    .feedback-box{
+      margin-top:15px;
+      background:rgba(255,255,255,0.05);
+      padding:18px;
+      border-radius:16px;
+      color:#cbd5e1;
+      line-height:1.8;
+    }
+
+    .footer{
+      padding:30px;
+      text-align:center;
+      color:#94a3b8;
+      border-top:1px solid rgba(255,255,255,0.06);
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(10px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:1000px){
+
+      .hero-content{
+        grid-template-columns:1fr;
+      }
+
+      .left h1{
+        font-size:42px;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .navbar,
+      .hero{
+        padding-left:5%;
+        padding-right:5%;
+      }
+
+      .left h1{
+        font-size:34px;
+      }
+
+      .right{
+        padding:24px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="background-glow glow1"></div>
+  <div class="background-glow glow2"></div>
+
+  <nav class="navbar">
+    <div class="logo">AI CareerForge</div>
+    <div>Hackathon 2026</div>
+  </nav>
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="left">
+
+        <h1>
+          Build Your
+          <span class="gradient-text">Interview Confidence</span>
+          With AI
+        </h1>
+
+        <p>
+          AI CareerForge instantly analyzes your technical skills,
+          resume quality, communication readiness, and portfolio strength
+          to generate an intelligent Interview Readiness Score with
+          personalized improvement suggestions.
+        </p>
+
+        <div class="stats">
+
+          <div class="stat-card">
+            <h2>2 Min</h2>
+            <p>Instant Analysis</p>
+          </div>
+
+          <div class="stat-card">
+            <h2>100+</h2>
+            <p>Skill Checks</p>
+          </div>
+
+          <div class="stat-card">
+            <h2>AI</h2>
+            <p>Smart Feedback</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="right">
+
+        <h2 class="form-title">
+          Interview Readiness Analyzer
+        </h2>
+
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Enter your name">
+        </div>
+
+        <div class="input-group">
+          <label>Upload Resume</label>
+          <input type="file" id="resumeFile" accept=".txt,.pdf">
+        </div>
+
+        <button class="analyze-btn" onclick="analyzeResume()">
+          Analyze Profile
+        </button>
+
+        <div class="result-card" id="resultCard">
+
+          <div class="score" id="score">
+            0/100
+          </div>
+
+          <div class="badge" id="badge">
+            Beginner Level
+          </div>
+
+          <h3>Detected Skills</h3>
+
+          <div class="skills" id="skillsContainer"></div>
+
+          <div class="feedback-box" id="feedbackBox"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    Built for AI CareerForge Hackathon 2026 • Developed by Sagam Gangadhar Reddy
+  </footer>
+
+  <script>
+
+    let extractedResumeText = "";
+
+    document.getElementById('resumeFile').addEventListener('change', async function(event){
+
+      const file = event.target.files[0];
+
+      if(!file) return;
+
+      const fileType = file.type;
+
+      // TXT FILE
+      if(fileType === 'text/plain'){
+
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+
+          extractedResumeText = e.target.result;
+        };
+
+        reader.readAsText(file);
+      }
+
+      // PDF FILE
+      else if(fileType === 'application/pdf'){
+
+        const reader = new FileReader();
+
+        reader.onload = async function(){
+
+          const typedarray = new Uint8Array(this.result);
+
+          const pdf = await pdfjsLib.getDocument(typedarray).promise;
+
+          let fullText = '';
+
+          for(let i=1;i<=pdf.numPages;i++){
+
+            const page = await pdf.getPage(i);
+
+            const content = await page.getTextContent();
+
+            const strings = content.items.map(item => item.str);
+
+            fullText += strings.join(' ') + ' ';
+          }
+
+          extractedResumeText = fullText;
+        };
+
+        reader.readAsArrayBuffer(file);
+      }
+
+      else{
+        alert('Please upload PDF or TXT files only.');
+      }
+
+    });
+
+    function analyzeResume(){
+
+      const text = extractedResumeText.toLowerCase();
+
+      let score = 0;
+
+      let detectedSkills = [];
+
+      let suggestions = [];
+
+      // TECHNICAL SKILLS
+      const technicalSkills = {
+
+        "java":10,
+        "python":10,
+        "sql":8,
+        "javascript":8,
+        "react":8,
+        "django":8,
+        "node":8,
+        "html":5,
+        "css":5,
+        "mongodb":7,
+        "api":6
+      };
+
+      // DSA + CORE
+      const coreSkills = {
+
+        "dsa":12,
+        "data structures":10,
+        "algorithms":10,
+        "operating systems":6,
+        "dbms":6,
+        "oops":6,
+        "problem solving":10
+      };
+
+      // AI + MODERN TECH
+      const aiSkills = {
+
+        "ai":10,
+        "artificial intelligence":10,
+        "machine learning":10,
+        "deep learning":10,
+        "chatgpt":8,
+        "openai":8,
+        "genai":8,
+        "llm":8
+      };
+
+      // PROFESSIONAL PROFILE
+      const professionalSkills = {
+
+        "internship":12,
+        "project":15,
+        "certification":8,
+        "leadership":5,
+        "teamwork":5,
+        "communication":10,
+        "portfolio":8,
+        "github":8,
+        "hackathon":10
+      };
+
+      // ANALYZE ALL CATEGORIES
+      const categories = [
+        technicalSkills,
+        coreSkills,
+        aiSkills,
+        professionalSkills
+      ];
+
+      categories.forEach(category => {
+
+        for(let skill in category){
+
+          if(text.includes(skill)){
+
+            score += category[skill];
+
+            detectedSkills.push(skill);
+          }
+        }
+
+      });
+
+      // MAX LIMIT
+      if(score > 100){
+        score = 100;
+      }
+
+      // LEVEL
+      let level = "Beginner";
+
+      if(score >= 80){
+        level = "Advanced";
+      }
+      else if(score >= 50){
+        level = "Intermediate";
+      }
+
+      // AI FEEDBACK SUGGESTIONS
+      if(!text.includes("internship")){
+        suggestions.push("Add internship experience to improve industry exposure.");
+      }
+
+      if(!text.includes("project")){
+        suggestions.push("Include more real-world projects with measurable outcomes.");
+      }
+
+      if(!text.includes("github")){
+        suggestions.push("Create a GitHub portfolio to showcase development work.");
+      }
+
+      if(!text.includes("dsa")){
+        suggestions.push("Practice Data Structures and Algorithms regularly for technical interviews.");
+      }
+
+      if(
+        !text.includes("ai") &&
+        !text.includes("machine learning")
+      ){
+        suggestions.push("Learn AI or modern technologies to stay competitive.");
+      }
+
+      if(!text.includes("communication")){
+        suggestions.push("Improve communication and presentation confidence.");
+      }
+
+      if(!text.includes("certification")){
+        suggestions.push("Earn certifications to validate your technical skills.");
+      }
+
+      // AI GENERATED FEEDBACK
+      const feedback = `
+
+        AI CareerForge analysis indicates that your profile currently demonstrates
+        <b>${level}</b> interview readiness.
+
+        <br><br>
+
+        Your resume reflects strengths in:
+        <b>${detectedSkills.join(', ') || 'basic technical areas'}</b>.
+
+        <br><br>
+
+        The system evaluated your profile across:
+        technical skills, DSA knowledge, AI exposure,
+        internships, communication, portfolio quality,
+        and modern technology readiness.
+
+        <br><br>
+
+        <b>Recommended Improvements:</b>
+
+        <ul style="margin-top:10px;padding-left:18px;line-height:1.8;">
+
+          ${
+            suggestions.length
+            ?
+            suggestions.map(item => `<li>${item}</li>`).join('')
+            :
+            '<li>Your profile demonstrates strong interview preparedness.</li>'
+          }
+
+        </ul>
+      `;
+
+      // SHOW RESULT
+      document.getElementById('resultCard').style.display = 'block';
+
+      document.getElementById('score').innerText = `${score}/100`;
+
+      document.getElementById('badge').innerText = `${level} Level`;
+
+      document.getElementById('feedbackBox').innerHTML = feedback;
+
+      // DETECTED SKILLS UI
+      const skillsContainer = document.getElementById('skillsContainer');
+
+      skillsContainer.innerHTML = '';
+
+      detectedSkills.forEach(skill => {
+
+        const skillElement = document.createElement('div');
+
+        skillElement.classList.add('skill-pill');
+
+        skillElement.innerText = skill.toUpperCase();
+
+        skillsContainer.appendChild(skillElement);
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>
